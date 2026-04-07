@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Ankit Kumar — Full-Stack Developer. Interactive system interface portfolio." />
+    <meta name="author" content="Ankit Kumar" />
+    <link id="favicon" rel="shortcut icon" href="./assets/images/favicon.png" type="image/x-png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" />
+    <link rel="stylesheet" href="./assets/css/style.css">
+    <title>ankit.sys — system interface</title>
+</head>
+<body>
+
+<!-- ═══ BOOT SEQUENCE ═══ -->
+<div class="boot-screen" id="boot-screen">
+    <div class="boot-log" id="boot-log"></div>
+</div>
+
+<!-- ═══ OVERLAYS ═══ -->
+<div class="scanlines"></div>
+<div class="crt-glow"></div>
+<div class="grid-bg"></div>
+
+<!-- ═══ STATUS BAR ═══ -->
+<div class="status-bar" id="status-bar">
+    <div class="status-bar__left">
+        <div class="status-bar__item">
+            <span class="status-bar__dot"></span>
+            <span>ankit.sys</span>
+        </div>
+        <div class="status-bar__separator"></div>
+        <div class="status-bar__item" id="uptime-display">
+            <i class="fas fa-clock" style="font-size:1rem"></i>
+            <span id="system-uptime">00:00:00</span>
+        </div>
+        <div class="status-bar__separator"></div>
+        <div class="status-bar__item">
+            <span class="status-bar__dot--amber status-bar__dot"></span>
+            <span id="active-section-label">home</span>
+        </div>
+    </div>
+    <div class="status-bar__right">
+        <div class="status-bar__item" id="visitor-count">
+            <i class="fas fa-eye" style="font-size:1rem"></i>
+            <span id="visit-counter">1</span> visit
+        </div>
+        <div class="status-bar__separator"></div>
+        <div class="status-bar__item">
+            <span class="status-bar__kbd">Ctrl+K</span> cmd
+        </div>
+        <div class="status-bar__separator"></div>
+        <div class="status-bar__item">
+            <span class="status-bar__kbd">Ctrl+`</span> terminal
+        </div>
+        <div class="status-bar__separator"></div>
+        <div class="status-bar__item" id="clock-display"></div>
+    </div>
+</div>
+
+<!-- ═══ SIDEBAR ═══ -->
+<div class="sidebar" id="sidebar">
+    <div class="sidebar__header">
+        <span>Explorer</span>
+        <i class="fas fa-chevron-left sidebar__toggle" id="sidebar-toggle"></i>
+    </div>
+    <div class="sidebar__section">Sections</div>
+    <nav class="sidebar__nav" id="sidebar-nav">
+        <div class="sidebar__item active" data-section="home" data-key="1">
+            <i class="fas fa-home"></i> home
+            <span class="shortcut">1</span>
+        </div>
+        <div class="sidebar__item" data-section="about" data-key="2">
+            <i class="fas fa-user-circle"></i> about.md
+            <span class="shortcut">2</span>
+        </div>
+        <div class="sidebar__item" data-section="skills" data-key="3">
+            <i class="fas fa-project-diagram"></i> skills.json
+            <span class="shortcut">3</span>
+        </div>
+        <div class="sidebar__item" data-section="education" data-key="4">
+            <i class="fas fa-graduation-cap"></i> education
+            <span class="shortcut">4</span>
+        </div>
+        <div class="sidebar__item" data-section="projects" data-key="5">
+            <i class="fas fa-cube"></i> projects/
+            <span class="shortcut">5</span>
+        </div>
+        <div class="sidebar__item" data-section="experience" data-key="6">
+            <i class="fas fa-briefcase"></i> experience.log
+            <span class="shortcut">6</span>
+        </div>
+        <div class="sidebar__item" data-section="contact" data-key="7">
+            <i class="fas fa-terminal"></i> contact.sh
+            <span class="shortcut">7</span>
+        </div>
+    </nav>
+    <div class="sidebar__section">Links</div>
+    <div class="sidebar__nav">
+        <a href="https://www.linkedin.com/in/ankit-kumar-09945b2b2/" target="_blank" class="sidebar__item">
+            <i class="fab fa-linkedin"></i> LinkedIn
+        </a>
+        <a href="https://github.com/" target="_blank" class="sidebar__item">
+            <i class="fab fa-github"></i> GitHub
+        </a>
+        <a href="mailto:ankitsingh2576@gmail.com" class="sidebar__item">
+            <i class="fas fa-envelope"></i> Email
+        </a>
+    </div>
+    <div class="sidebar__footer">
+        <span class="text-muted">v2.0.0 &middot; MIT</span>
+    </div>
+</div>
+
+<!-- ═══ COMMAND PALETTE ═══ -->
+<div class="cmd-palette__overlay" id="cmd-overlay"></div>
+<div class="cmd-palette" id="cmd-palette">
+    <div class="cmd-palette__input-wrap">
+        <i class="fas fa-search cmd-palette__icon"></i>
+        <input type="text" class="cmd-palette__input" id="cmd-input" placeholder="Type a command..." autocomplete="off">
+    </div>
+    <div class="cmd-palette__results" id="cmd-results"></div>
+</div>
+
+<!-- ═══ MAIN CONTENT ═══ -->
+<div class="main" id="main-content">
+
+    <!-- HOME -->
+    <section class="section hero active" id="sec-home" data-name="home">
+        <div class="hero__content">
+            <div class="hero__label">
+                <span class="dot"></span>
+                <span>System Online</span>
+            </div>
+            <h1 class="hero__name">
+                Ankit <span class="highlight glitch" data-text="Kumar">Kumar</span>
+            </h1>
+            <div class="hero__typing">
+                <span class="hero__typing-prefix">$&gt;</span>
+                <span class="hero__typing-text" id="typing-text"></span>
+                <span class="hero__typing-cursor"></span>
+            </div>
+            <p class="hero__desc">
+                Full-stack engineer building pixel-perfect systems at the intersection of design, code, and performance. Based in Greater Noida, India.
+            </p>
+            <div class="hero__actions">
+                <button class="btn btn--green" onclick="SYS.navigate('about')">
+                    <i class="fas fa-user"></i> ./about.md
+                </button>
+                <button class="btn btn--ghost" onclick="SYS.navigate('projects')">
+                    <i class="fas fa-cube"></i> ./projects/
+                </button>
+                <button class="btn btn--ghost" onclick="SYS.navigate('contact')">
+                    <i class="fas fa-terminal"></i> ./contact.sh
+                </button>
+            </div>
+            <div class="hero__meta">
+                <div class="hero__meta-item"><i class="fas fa-map-marker-alt"></i> Greater Noida, IN</div>
+                <div class="hero__meta-item"><i class="fas fa-university"></i> Galgotias University</div>
+                <div class="hero__meta-item"><i class="fas fa-code-branch"></i> MERN Stack</div>
+                <div class="hero__meta-item"><i class="fab fa-apple"></i> iOS Developer</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="section" id="sec-about" data-name="about">
+        <div class="section__breadcrumb">
+            <span class="text-green">~</span> <span class="sep">/</span> <span>about.md</span>
+        </div>
+        <h2 class="section__title">System <span class="accent">Identity</span></h2>
+        <div class="section__comment">profile loaded from /etc/ankit.conf</div>
+        <div class="identity">
+            <div class="identity__avatar-wrap">
+                <div class="identity__avatar">
+                    <img src="./assets/images/123.jpg" alt="Ankit Kumar" draggable="false">
+                    <div class="identity__scan"></div>
+                </div>
+                <div class="identity__status">
+                    <div class="identity__status-row">
+                        <span class="identity__status-label">STATUS</span>
+                        <span class="identity__status-value">● ONLINE</span>
+                    </div>
+                    <div class="identity__status-row">
+                        <span class="identity__status-label">UPTIME</span>
+                        <span class="identity__status-value amber" id="profile-uptime">calculating...</span>
+                    </div>
+                    <div class="identity__status-row">
+                        <span class="identity__status-label">PID</span>
+                        <span class="identity__status-value">2023</span>
+                    </div>
+                    <div class="identity__status-row">
+                        <span class="identity__status-label">LOAD</span>
+                        <span class="identity__status-value">0.42</span>
+                    </div>
+                </div>
+            </div>
+            <div class="identity__info">
+                <div class="identity__role">Full-Stack Developer</div>
+                <h3 class="identity__name">Ankit Kumar</h3>
+                <p class="identity__bio">
+                    Full-Stack developer based in Greater Noida, India. Computer Science undergraduate at Galgotias University. Passionate about building applications &amp; websites using MERN Stack. Always pushing to improve, one commit at a time.
+                </p>
+                <div class="identity__grid">
+                    <div class="identity__cell">
+                        <div class="identity__cell-label">Email</div>
+                        <div class="identity__cell-value">hello@gmail.com</div>
+                    </div>
+                    <div class="identity__cell">
+                        <div class="identity__cell-label">Location</div>
+                        <div class="identity__cell-value">Greater Noida, IN</div>
+                    </div>
+                    <div class="identity__cell">
+                        <div class="identity__cell-label">University</div>
+                        <div class="identity__cell-value">Galgotias</div>
+                    </div>
+                    <div class="identity__cell">
+                        <div class="identity__cell-label">Focus</div>
+                        <div class="identity__cell-value">MERN + iOS</div>
+                    </div>
+                </div>
+                <div class="identity__activity">
+                    <div class="identity__activity-title"><i class="fas fa-stream"></i> Recent Activity</div>
+                    <div class="identity__activity-log" id="activity-log">
+                        <div><span class="log-time">[2025-08]</span> <span class="log-action">joined</span> <span class="log-target">iOS Student Developer Program</span></div>
+                        <div><span class="log-time">[2024-09]</span> <span class="log-action">exhibited at</span> <span class="log-target">UP International Trade Show</span></div>
+                        <div><span class="log-time">[2024-09]</span> <span class="log-action">placed</span> <span class="log-target">SIH 2024 — 2nd Runner Up</span></div>
+                        <div><span class="log-time">[2024-07]</span> <span class="log-action">interned at</span> <span class="log-target">Technohacks Edu — C++</span></div>
+                        <div><span class="log-time">[2024-01]</span> <span class="log-action">interned at</span> <span class="log-target">Code Alpha — Python</span></div>
+                    </div>
+                </div>
+                <div>
+                    <a href="#" class="btn btn--green"><i class="fas fa-download"></i> resume.pdf</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section class="section" id="sec-skills" data-name="skills">
+        <div class="section__breadcrumb">
+            <span class="text-green">~</span> <span class="sep">/</span> <span>skills.json</span>
+        </div>
+        <h2 class="section__title">Dependency <span class="accent">Graph</span></h2>
+        <div class="section__comment">interactive node graph — hover to inspect, connections show relationships</div>
+        <div class="skills-graph">
+            <canvas id="skills-canvas"></canvas>
+            <div class="skills-legend">
+                <div class="skills-legend__item"><span class="skills-legend__dot" style="background:#00ff88"></span> Frontend</div>
+                <div class="skills-legend__item"><span class="skills-legend__dot" style="background:#a78bfa"></span> Backend</div>
+                <div class="skills-legend__item"><span class="skills-legend__dot" style="background:#ff3d3d"></span> Database</div>
+                <div class="skills-legend__item"><span class="skills-legend__dot" style="background:#ffb300"></span> Cloud/DevOps</div>
+                <div class="skills-legend__item"><span class="skills-legend__dot" style="background:#00e5ff"></span> Tools</div>
+            </div>
+        </div>
+        <div class="skills-grid-fallback" id="skills-grid"></div>
+    </section>
+
+    <!-- EDUCATION -->
+    <section class="section" id="sec-education" data-name="education">
+        <div class="section__breadcrumb">
+            <span class="text-green">~</span> <span class="sep">/</span> <span>education</span>
+        </div>
+        <h2 class="section__title">Academic <span class="accent">Background</span></h2>
+        <div class="section__comment">education is not the learning of facts, but the training of the mind to think</div>
+        <div class="edu-card">
+            <div class="edu-card__image">
+                <img src="./assets/images/educat/my.jpg" alt="Galgotias University" draggable="false">
+            </div>
+            <div class="edu-card__content">
+                <h3 class="edu-card__degree">B.Tech in Computer Science & Engineering</h3>
+                <p class="edu-card__school">Galgotias University</p>
+                <span class="edu-card__year">2023 — 2027 | Pursuing</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section class="section" id="sec-projects" data-name="projects">
+        <div class="section__breadcrumb">
+            <span class="text-green">~</span> <span class="sep">/</span> <span>projects/</span>
+        </div>
+        <h2 class="section__title">Deployed <span class="accent">Systems</span></h2>
+        <div class="section__comment">click a module to inspect — logs, architecture, deployment status</div>
+        <div class="projects-list" id="projects-list">
+            <!-- Project 1 -->
+            <div class="project-module" data-project="instagram">
+                <div class="project-module__header">
+                    <span class="project-module__status"></span>
+                    <span class="project-module__name">instagram-mern</span>
+                    <span class="project-module__tag">MERN</span>
+                    <i class="fas fa-chevron-right project-module__arrow"></i>
+                </div>
+                <div class="project-module__body">
+                    <div class="project-module__content">
+                        <p class="project-module__desc">Full-Stack Instagram clone with MERN stack. Real-time chat via Socket.IO, image uploads, stories, and complete social features.</p>
+                        <div class="project-module__meta">
+                            <div class="project-module__meta-row"><span class="project-module__meta-label">Stack</span><span class="project-module__meta-value">React, Node, Express, MongoDB</span></div>
+                            <div class="project-module__meta-row"><span class="project-module__meta-label">Status</span><span class="project-module__meta-value text-green">● deployed</span></div>
+                            <div class="project-module__meta-row"><span class="project-module__meta-label">Features</span><span class="project-module__meta-value">Chat, Stories, Auth</span></div>
+                        </div>
+                        <div class="project-module__logs">
+                            <div class="log"><span class="time">[deploy]</span> <span class="msg">Build successful — 0 errors, 2 warnings</span></div>
+                            <div class="log"><span class="time">[socket]</span> <span class="msg">WebSocket server initialized on :3001</span></div>
+                            <div class="log"><span class="time">[mongo]</span> <span class="msg">Connected to cluster0.mongodb.net</span></div>
+                            <div class="log"><span class="time">[auth]</span> <span class="msg">JWT strategy loaded — RS256</span></div>
+                        </div>
+                        <div class="project-module__actions">
+                            <a href="#" class="btn btn--green btn--small" target="_blank"><i class="fas fa-external-link-alt"></i> Live</a>
+                            <a href="#" class="btn btn--ghost btn--small" target="_blank"><i class="fab fa-github"></i> Source</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Project 2 -->
+            <div class="project-module" data-project="flipkart">
+                <div class="project-module__header">
+                    <span class="project-module__status"></span>
+                    <span class="project-module__name">flipkart-mern</span>
+                    <span class="project-module__tag">MERN</span>
+                    <i class="fas fa-chevron-right project-module__arrow"></i>
+                </div>
+                <div class="project-module__body">
+                    <div class="project-module__content">
+                        <p class="project-module__desc">Full-Stack Flipkart clone with Admin Dashboard and Paytm Payment Gateway. Production-ready e-commerce platform.</p>
+                        <div class="project-module__meta">
+                            <div class="project-module__meta-row"><span class="project-module__meta-label">Stack</span><span class="project-module__meta-value">React, Node, MongoDB, Paytm</span></div>
+                            <div class="project-module__meta-row"><span class="project-module__meta-label">Status</span><span class="project-module__meta-value text-green">● deployed</span></div>
+                            <div class="project-module__meta-row"><span class="project-module__meta-label">Features</span><span class="project-module__meta-value">Cart, Payments, Admin</span></div>
+                        </div>
+                        <div class="project-module__logs">
+                            <div class="log"><span class="time">[build]</span> <span class="msg">Production bundle — 847KB gzipped</span></div>
+                            <div class="log"><span class="time">[payment]</span> <span class="msg">Paytm gateway initialized — sandbox mode</span></div>
+                            <div class="log"><span class="time">[admin]</span> <span class="msg">Dashboard route mounted at /admin</span></div>
+                        </div>
+                        <div class="project-module__actions">
+                            <a href="#" class="btn btn--green btn--small" target="_blank"><i class="fas fa-external-link-alt"></i> Live</a>
+                            <a href="#" class="btn btn--ghost btn--small" target="_blank"><i class="fab fa-github"></i> Source</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Project 3 -->
+            <div class="project-module" data-project="crypto">
+                <div class="project-module__header">
+                    <span class="project-module__status offline"></span>
+                    <span class="project-module__name">crypto-tracker</span>
+                    <span class="project-module__tag">React</span>
+                    <i class="fas fa-chevron-right project-module__arrow"></i>
+                </div>
+                <div class="project-module__body">
+                    <div class="project-module__content">
+                        <p class="project-module__desc">Crypto Tracker built with ReactJS & Chakra UI. Real-time prices, dark mode, charts. Powered by CoinGecko API.</p>
+                        <div class="project-module__meta">
+                            <div class="project-module__meta-row"><span class="project-module__meta-label">Stack</span><span class="project-module__meta-value">React, Chakra UI, CoinGecko</span></div>
+                            <div class="project-module__meta-row"><span class="project-module__meta-label">Status</span><span class="project-module__meta-value text-amber">● maintenance</span></div>
+                        </div>
+                        <div class="project-module__logs">
+                            <div class="log"><span class="time">[api]</span> <span class="msg">CoinGecko rate limit: 50 req/min</span></div>
+                            <div class="log"><span class="time">[chart]</span> <span class="msg">Chart.js renderer attached</span></div>
+                        </div>
+                        <div class="project-module__actions">
+                            <a href="#" class="btn btn--green btn--small" target="_blank"><i class="fas fa-external-link-alt"></i> Live</a>
+                            <a href="#" class="btn btn--ghost btn--small" target="_blank"><i class="fab fa-github"></i> Source</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Project 4 -->
+            <div class="project-module" data-project="resumegen">
+                <div class="project-module__header">
+                    <span class="project-module__status"></span>
+                    <span class="project-module__name">resume-gen</span>
+                    <span class="project-module__tag">React</span>
+                    <i class="fas fa-chevron-right project-module__arrow"></i>
+                </div>
+                <div class="project-module__body">
+                    <div class="project-module__content">
+                        <p class="project-module__desc">React-based Resume Generator. Input your data, pick a template, export PDF in seconds. Clean & customizable.</p>
+                        <div class="project-module__meta">
+                            <div class="project-module__meta-row"><span class="project-module__meta-label">Stack</span><span class="project-module__meta-value">React, html2pdf, CSS Modules</span></div>
+                            <div class="project-module__meta-row"><span class="project-module__meta-label">Status</span><span class="project-module__meta-value text-green">● deployed</span></div>
+                        </div>
+                        <div class="project-module__logs">
+                            <div class="log"><span class="time">[pdf]</span> <span class="msg">html2pdf engine ready</span></div>
+                            <div class="log"><span class="time">[render]</span> <span class="msg">3 templates loaded</span></div>
+                        </div>
+                        <div class="project-module__actions">
+                            <a href="#" class="btn btn--green btn--small" target="_blank"><i class="fas fa-external-link-alt"></i> Live</a>
+                            <a href="#" class="btn btn--ghost btn--small" target="_blank"><i class="fab fa-github"></i> Source</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section class="section" id="sec-experience" data-name="experience">
+        <div class="section__breadcrumb">
+            <span class="text-green">~</span> <span class="sep">/</span> <span>experience.log</span>
+        </div>
+        <h2 class="section__title">Career <span class="accent">Timeline</span></h2>
+        <div class="section__comment">cat experience.log | sort --reverse</div>
+        <div class="timeline">
+            <div class="timeline__item"><div class="timeline__dot"></div><div class="timeline__card"><p class="timeline__org">iOS Student Developer Program</p><h3 class="timeline__role">Developer</h3><span class="timeline__date">Aug 2025 — Present</span></div></div>
+            <div class="timeline__item"><div class="timeline__dot"></div><div class="timeline__card"><p class="timeline__org">UP International Trade Show 2024</p><h3 class="timeline__role">Exhibitor</h3><span class="timeline__date">Sept 2024</span></div></div>
+            <div class="timeline__item"><div class="timeline__dot"></div><div class="timeline__card"><p class="timeline__org">Smart India Hackathon 2024</p><h3 class="timeline__role">2nd Runner Up — Pre-qualifiers</h3><span class="timeline__date">Sept 2024</span></div></div>
+            <div class="timeline__item"><div class="timeline__dot"></div><div class="timeline__card"><p class="timeline__org">Technohacks Edu</p><h3 class="timeline__role">C++ Programming — Internship</h3><span class="timeline__date">Jul 2024 — Aug 2024</span></div></div>
+            <div class="timeline__item"><div class="timeline__dot"></div><div class="timeline__card"><p class="timeline__org">Microsoft Learner</p><h3 class="timeline__role">Gen AI — Open Source Program</h3><span class="timeline__date">Jul 2024 — Present</span></div></div>
+            <div class="timeline__item"><div class="timeline__dot"></div><div class="timeline__card"><p class="timeline__org">FreeCodeCamp</p><h3 class="timeline__role">Responsive Web Dev — Open Source</h3><span class="timeline__date">May 2024 — Jul 2024</span></div></div>
+            <div class="timeline__item"><div class="timeline__dot"></div><div class="timeline__card"><p class="timeline__org">Code Alpha</p><h3 class="timeline__role">Python Programming — Internship</h3><span class="timeline__date">Jan 2024 — Feb 2024</span></div></div>
+            <div class="timeline__item"><div class="timeline__dot"></div><div class="timeline__card"><p class="timeline__org">GUVI</p><h3 class="timeline__role">Learner — Open Source Program</h3><span class="timeline__date">Dec 2023 — Present</span></div></div>
+            <div class="timeline__item"><div class="timeline__dot"></div><div class="timeline__card"><p class="timeline__org">Self Employed</p><h3 class="timeline__role">CSE Freshman</h3><span class="timeline__date">Nov 2023</span></div></div>
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="section" id="sec-contact" data-name="contact">
+        <div class="section__breadcrumb">
+            <span class="text-green">~</span> <span class="sep">/</span> <span>contact.sh</span>
+        </div>
+        <h2 class="section__title">Establish <span class="accent">Connection</span></h2>
+        <div class="section__comment">executing contact.sh — secure channel</div>
+        <div class="contact-terminal">
+            <div class="contact-terminal__header">
+                <div class="contact-terminal__dots">
+                    <span class="contact-terminal__dot contact-terminal__dot--red"></span>
+                    <span class="contact-terminal__dot contact-terminal__dot--yellow"></span>
+                    <span class="contact-terminal__dot contact-terminal__dot--green"></span>
+                </div>
+                <span class="contact-terminal__title">contact — bash — 80×24</span>
+            </div>
+            <div class="contact-terminal__body">
+                <div class="contact-terminal__greeting">
+                    <span class="prompt">ankit@sys:~$</span> cat welcome.txt<br>
+                    Hey there! Drop a message below — I read every single one and will respond ASAP. All messages are sent securely.
+                </div>
+                <form id="contact-form" class="contact-form" action="https://api.web3forms.com/submit" method="POST">
+                    <input type="hidden" name="access_key" value="254965ab-2b35-4c1b-891b-3fbbe8f6bb59">
+                    <div class="contact-form__field">
+                        <label class="contact-form__label">name</label>
+                        <input type="text" name="name" class="contact-form__input" placeholder="your name" required>
+                    </div>
+                    <div class="contact-form__field">
+                        <label class="contact-form__label">email</label>
+                        <input type="email" name="email" class="contact-form__input" placeholder="you@example.com" required>
+                    </div>
+                    <div class="contact-form__field">
+                        <label class="contact-form__label">message</label>
+                        <textarea name="message" class="contact-form__textarea" placeholder="your message..." required></textarea>
+                    </div>
+                    <div class="contact-form__submit">
+                        <button type="submit" class="btn btn--green"><i class="fas fa-paper-plane"></i> send_message()</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <span>Designed & engineered by <a href="https://www.linkedin.com/in/ankit-kumar-09945b2b2/" target="_blank">Ankit Kumar</a></span>
+        <div class="footer__links">
+            <a href="https://www.linkedin.com/in/ankit-kumar-09945b2b2/" target="_blank" class="footer__link"><i class="fab fa-linkedin-in"></i></a>
+            <a href="https://github.com/" target="_blank" class="footer__link"><i class="fab fa-github"></i></a>
+            <a href="mailto:ankitsingh2576@gmail.com" class="footer__link"><i class="fas fa-envelope"></i></a>
+        </div>
+    </footer>
+</div>
+
+<!-- ═══ TERMINAL PANEL ═══ -->
+<div class="terminal" id="terminal">
+    <div class="terminal__header">
+        <div class="terminal__tabs">
+            <div class="terminal__tab active">Terminal</div>
+        </div>
+        <div class="terminal__actions">
+            <i class="fas fa-minus terminal__action" id="terminal-minimize"></i>
+            <i class="fas fa-times terminal__action" id="terminal-close"></i>
+        </div>
+    </div>
+    <div class="terminal__body" id="terminal-output">
+        <div class="terminal__line"><span class="output text-muted">Welcome to ankit.sys terminal v2.0</span></div>
+        <div class="terminal__line"><span class="output text-muted">Type "help" for available commands.</span></div>
+    </div>
+    <div class="terminal__input-wrap">
+        <span class="terminal__prompt">ankit@sys:~$</span>
+        <input type="text" class="terminal__input" id="terminal-input" autocomplete="off" spellcheck="false">
+    </div>
+</div>
+
+<!-- ═══ SOUND TOGGLE ═══ -->
+<button class="sound-toggle" id="sound-toggle" title="Toggle UI sounds">
+    <i class="fas fa-volume-xmark"></i>
+</button>
+
+<!-- ═══ SCRIPTS ═══ -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="./assets/js/script.js"></script>
+
+</body>
+</html>
