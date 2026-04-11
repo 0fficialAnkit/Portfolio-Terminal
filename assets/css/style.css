@@ -1,11 +1,8 @@
-/* ============================================================
-   ANKIT.SYS — Interactive System Interface
-   v2.0 — Hacker/Engineer Terminal Aesthetic
-   ============================================================ */
+/* my portfolio css file */
 
 @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap');
 
-/* ── Design Tokens ──────────────────────────────────────────── */
+/* colors and stuff */
 :root {
   --bg-root: #0a0a0a;
   --bg-panel: #0d0d0d;
@@ -19,6 +16,27 @@
   --green-dim: rgba(0,255,136,0.15);
   --green-glow: rgba(0,255,136,0.3);
   --cyan: #00e5ff;
+}
+
+/* reset */
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{font-size:62.5%;overflow-x:hidden;scroll-behavior:smooth;
+  scrollbar-width:thin;scrollbar-color:var(--green-dim) var(--bg-root)}
+html::-webkit-scrollbar{width:5px}
+html::-webkit-scrollbar-track{background:var(--bg-root)}
+html::-webkit-scrollbar-thumb{background:var(--green-dim);border-radius:3px}
+body{font-family:var(--font-mono) !important;font-size:1.3rem;color:var(--text-primary);
+  background:var(--bg-root);line-height:1.7;overflow-x:hidden;
+  -webkit-font-smoothing:antialiased}
+::selection{background:var(--green-dim);color:var(--green)}
+a{text-decoration:none;color:inherit;transition:var(--transition)}
+a{cursor:pointer !important}
+ul{list-style:none}
+img{max-width:100%;display:block}
+button{cursor:pointer;font-family:inherit;border:none;outline:none;background:none}
+
+/* more root vars idk why i split this */
+:root {
   --cyan-dim: rgba(0,229,255,0.12);
   --amber: #ffb300;
   --amber-dim: rgba(255,179,0,0.12);
@@ -29,50 +47,28 @@
   --text-secondary: #888888;
   --text-muted: #555555;
   --text-bright: #ffffff;
-  --font-mono: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', monospace;
-  --font-sans: 'Inter', -apple-system, sans-serif;
-  --font-heading: 'Space Grotesk', sans-serif;
-  --radius: 4px;
-  --radius-md: 8px;
-  --transition: 0.2s ease;
-  --glow-green: 0 0 20px rgba(0,255,136,0.15);
-  --glow-cyan: 0 0 20px rgba(0,229,255,0.15);
-  --scanline-opacity: 0.03;
 }
 
-/* ── Reset ──────────────────────────────────────────────────── */
-*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
-html{font-size:62.5%;overflow-x:hidden;scroll-behavior:smooth;
-  scrollbar-width:thin;scrollbar-color:var(--green-dim) var(--bg-root)}
-html::-webkit-scrollbar{width:5px}
-html::-webkit-scrollbar-track{background:var(--bg-root)}
-html::-webkit-scrollbar-thumb{background:var(--green-dim);border-radius:3px}
-body{font-family:var(--font-mono);font-size:1.3rem;color:var(--text-primary);
-  background:var(--bg-root);line-height:1.7;overflow-x:hidden;
-  -webkit-font-smoothing:antialiased}
-::selection{background:var(--green-dim);color:var(--green)}
-a{text-decoration:none;color:inherit;transition:var(--transition)}
-ul{list-style:none}
-img{max-width:100%;display:block}
-button{cursor:pointer;font-family:inherit;border:none;outline:none;background:none}
+/* tried adding this */
+/* .container { max-width: 1200px; margin: 0 auto; } */
 
-/* ── Scanline Overlay ──────────────────────────────────────── */
+/* scanlines */
 .scanlines{position:fixed;inset:0;z-index:99990;pointer-events:none;
   background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,0,0,0.15) 2px,rgba(0,0,0,0.15) 4px);
   opacity:var(--scanline-opacity)}
 
-/* ── CRT Glow ──────────────────────────────────────────────── */
+/* idk what this does */
 .crt-glow{position:fixed;inset:0;z-index:99989;pointer-events:none;
   box-shadow:inset 0 0 120px rgba(0,255,136,0.015),inset 0 0 60px rgba(0,0,0,0.4)}
 
-/* ── Grid Overlay ──────────────────────────────────────────── */
+/* grid */
 .grid-bg{position:fixed;inset:0;z-index:-1;opacity:0.4;
   background-image:
     linear-gradient(var(--border-dim) 1px,transparent 1px),
     linear-gradient(90deg,var(--border-dim) 1px,transparent 1px);
   background-size:60px 60px}
 
-/* ── Boot Sequence ─────────────────────────────────────────── */
+/* boot */
 .boot-screen{position:fixed;inset:0;z-index:100000;background:#000;
   display:flex;flex-direction:column;padding:4rem;overflow:hidden;
   transition:opacity 0.8s,visibility 0.8s}
@@ -91,11 +87,25 @@ button{cursor:pointer;font-family:inherit;border:none;outline:none;background:no
   animation:blink 1s infinite;vertical-align:middle;margin-left:2px}
 @keyframes blink{0%,49%{opacity:1}50%,100%{opacity:0}}
 
-/* ── System Status Bar (Top) ───────────────────────────────── */
+/* fonts and remaining vars */
+:root {
+  --font-mono: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', monospace;
+  --font-sans: 'Inter', -apple-system, sans-serif;
+  --font-heading: 'Space Grotesk', sans-serif;
+  --radius: 4px;
+  --radius-md: 8px;
+  --transition: 0.2s ease;
+  --glow-green: 0 0 20px rgba(0,255,136,0.15);
+  --glow-cyan: 0 0 20px rgba(0,229,255,0.15);
+  --scanline-opacity: 0.03;
+}
+
+/* status bar */
 .status-bar{position:fixed;top:0;left:0;right:0;height:32px;z-index:9999;
   background:var(--bg-panel);border-bottom:1px solid var(--border-dim);
   display:flex;align-items:center;justify-content:space-between;
   padding:0 1.2rem;font-size:1.1rem;color:var(--text-secondary);
+  color:var(--text-secondary);
   user-select:none}
 .status-bar__left,.status-bar__right{display:flex;align-items:center;gap:1.5rem}
 .status-bar__item{display:flex;align-items:center;gap:0.5rem}
@@ -106,7 +116,7 @@ button{cursor:pointer;font-family:inherit;border:none;outline:none;background:no
 .status-bar__kbd{font-size:1rem;padding:1px 5px;border:1px solid var(--border-subtle);
   border-radius:3px;color:var(--text-muted);background:var(--bg-elevated)}
 
-/* ── Sidebar (File Tree Nav) ───────────────────────────────── */
+/* sidebar */
 .sidebar{position:fixed;top:32px;left:0;width:220px;bottom:0;z-index:9000;
   background:var(--bg-panel);border-right:1px solid var(--border-dim);
   display:flex;flex-direction:column;transform:translateX(0);
@@ -135,12 +145,21 @@ button{cursor:pointer;font-family:inherit;border:none;outline:none;background:no
 .sidebar__footer{padding:1rem 1.5rem;border-top:1px solid var(--border-dim);
   font-size:1rem;color:var(--text-muted)}
 
-/* ── Main Content Area ─────────────────────────────────────── */
+/* sidebar reopen button */
+.sidebar-reopen{position:fixed;left:0;top:50%;transform:translateY(-50%);z-index:9001;
+  width:28px;height:48px;background:var(--bg-panel);border:1px solid var(--border-subtle);
+  border-left:none;border-radius:0 var(--radius) var(--radius) 0;
+  display:none;align-items:center;justify-content:center;
+  color:var(--text-muted);font-size:1.2rem;cursor:pointer;transition:var(--transition)}
+.sidebar-reopen:hover{color:var(--green);border-color:var(--green)}
+.sidebar-reopen.visible{display:flex}
+
+/* main */
 .main{margin-left:220px;margin-top:32px;min-height:calc(100vh - 32px);
   transition:margin-left 0.3s ease;position:relative}
 .main.expanded{margin-left:0}
 
-/* ── Command Palette ───────────────────────────────────────── */
+/* command thing */
 .cmd-palette{position:fixed;top:20%;left:50%;transform:translateX(-50%);
   width:560px;max-width:90vw;z-index:99999;background:var(--bg-panel);
   border:1px solid var(--border-subtle);border-radius:var(--radius-md);
@@ -167,7 +186,7 @@ button{cursor:pointer;font-family:inherit;border:none;outline:none;background:no
   background:rgba(0,0,0,0.5);display:none}
 .cmd-palette__overlay.open{display:block}
 
-/* ── Terminal Panel ────────────────────────────────────────── */
+/* terminal panel */
 .terminal{position:fixed;bottom:0;left:220px;right:0;height:0;z-index:9500;
   background:var(--bg-panel);border-top:1px solid var(--border-dim);
   display:flex;flex-direction:column;transition:height 0.3s ease,left 0.3s ease;
@@ -201,7 +220,7 @@ button{cursor:pointer;font-family:inherit;border:none;outline:none;background:no
 .terminal__input{flex:1;background:none;border:none;color:var(--text-primary);
   font-family:var(--font-mono);font-size:1.2rem;outline:none}
 
-/* ── Section Container ─────────────────────────────────────── */
+/* sections */
 .section{padding:6rem 4rem;position:relative;display:none!important}
 .section.active{display:block!important}
 .section.hero.active{display:flex!important}
@@ -218,7 +237,7 @@ button{cursor:pointer;font-family:inherit;border:none;outline:none;background:no
   font-style:italic}
 .section__comment::before{content:'// ';color:var(--green-dim)}
 
-/* ── Hero / Welcome ────────────────────────────────────────── */
+/* hero */
 .hero{display:flex;align-items:center;justify-content:center;
   min-height:calc(100vh - 32px);padding:4rem;text-align:left}
 .hero__content{max-width:720px}
@@ -245,7 +264,10 @@ button{cursor:pointer;font-family:inherit;border:none;outline:none;background:no
 .hero__meta-item{display:flex;align-items:center;gap:0.5rem}
 .hero__meta-item i{color:var(--green);font-size:1rem}
 
-/* ── Buttons ───────────────────────────────────────────────── */
+/* maybe later */
+/* .hero__meta-item:hover { color: var(--green); transform: scale(1.05); } */
+
+/* buttons */
 .btn{display:inline-flex;align-items:center;gap:0.7rem;
   padding:0.9rem 2rem;font-family:var(--font-mono);font-size:1.2rem;
   border-radius:var(--radius);transition:all 0.2s;cursor:pointer;
@@ -260,13 +282,14 @@ button{cursor:pointer;font-family:inherit;border:none;outline:none;background:no
 .btn--small{padding:0.5rem 1.2rem;font-size:1.1rem}
 .btn i{font-size:1.1rem}
 
-/* ── About / System Identity ───────────────────────────────── */
+/* about/identity section */
 .identity{display:grid;grid-template-columns:280px 1fr;gap:4rem;
   align-items:start;max-width:1000px}
 .identity__avatar-wrap{position:relative}
 .identity__avatar{width:100%;border-radius:var(--radius);overflow:hidden;
   border:1px solid var(--border-subtle);position:relative}
 .identity__avatar img{width:100%;height:auto;filter:grayscale(40%);
+  filter:grayscale(40%);
   transition:filter 0.4s}
 .identity__avatar:hover img{filter:grayscale(0%)}
 .identity__scan{position:absolute;top:0;left:0;right:0;height:2px;
@@ -305,9 +328,9 @@ button{cursor:pointer;font-family:inherit;border:none;outline:none;background:no
 .identity__activity-log .log-action{color:var(--text-secondary)}
 .identity__activity-log .log-target{color:var(--cyan)}
 
-/* ── Skills / Dependency Graph ─────────────────────────────── */
+/* skills */
 .skills-graph{max-width:1000px}
-#skills-canvas{width:100%;height:500px;display:block;cursor:crosshair;
+#skills-canvas{width:100%;height:500px;display:block;cursor:crosshair !important;
   border:1px solid var(--border-dim);border-radius:var(--radius);
   background:var(--bg-surface)}
 .skills-legend{display:flex;gap:2rem;margin-top:2rem;flex-wrap:wrap}
@@ -323,7 +346,10 @@ button{cursor:pointer;font-family:inherit;border:none;outline:none;background:no
 .skill-node img{width:32px;height:32px;object-fit:contain}
 .skill-node span{font-size:1.1rem;color:var(--text-secondary);text-align:center}
 
-/* ── Education ─────────────────────────────────────────────── */
+/* tried adding this */
+/* .skills-graph canvas { filter: blur(0.5px); } */
+
+/* education */
 .edu-card{max-width:700px;display:flex;gap:2.5rem;padding:2.5rem;
   background:var(--bg-surface);border:1px solid var(--border-dim);
   border-radius:var(--radius);transition:var(--transition)}
@@ -340,7 +366,7 @@ button{cursor:pointer;font-family:inherit;border:none;outline:none;background:no
 .edu-card__year::before{content:'';width:6px;height:6px;border-radius:50%;
   background:var(--green);animation:pulse-dot 2s infinite}
 
-/* ── Projects / Deployed Systems ───────────────────────────── */
+/* projects */
 .projects-list{display:flex;flex-direction:column;gap:1.5rem;max-width:900px}
 .project-module{background:var(--bg-surface);border:1px solid var(--border-dim);
   border-radius:var(--radius);overflow:hidden;transition:var(--transition);
@@ -382,7 +408,7 @@ button{cursor:pointer;font-family:inherit;border:none;outline:none;background:no
 .project-module__actions{grid-column:1/-1;display:flex;gap:1rem;
   padding-top:0.5rem;border-top:1px solid var(--border-dim)}
 
-/* ── Experience Timeline ───────────────────────────────────── */
+/* experience timeline */
 .timeline{max-width:800px;position:relative;padding-left:3rem}
 .timeline::before{content:'';position:absolute;left:7px;top:0;bottom:0;
   width:1px;background:var(--border-subtle)}
@@ -402,7 +428,7 @@ button{cursor:pointer;font-family:inherit;border:none;outline:none;background:no
   font-weight:600;color:var(--text-primary);margin-bottom:0.3rem}
 .timeline__date{font-size:1.1rem;color:var(--text-muted)}
 
-/* ── Contact Terminal ──────────────────────────────────────── */
+/* contact */
 .contact-terminal{max-width:650px;background:var(--bg-surface);
   border:1px solid var(--border-dim);border-radius:var(--radius);overflow:hidden}
 .contact-terminal__header{display:flex;align-items:center;gap:1rem;
@@ -435,7 +461,7 @@ button{cursor:pointer;font-family:inherit;border:none;outline:none;background:no
 .contact-form__textarea{min-height:100px;resize:vertical}
 .contact-form__submit{margin-top:0.5rem}
 
-/* ── Footer ────────────────────────────────────────────────── */
+/* footer */
 .footer{padding:3rem 4rem;border-top:1px solid var(--border-dim);
   display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;
   gap:1.5rem;font-size:1.2rem;color:var(--text-muted)}
@@ -445,16 +471,16 @@ button{cursor:pointer;font-family:inherit;border:none;outline:none;background:no
 .footer__link{color:var(--text-muted);font-size:1.5rem;transition:var(--transition)}
 .footer__link:hover{color:var(--green)}
 
-/* ── Sound Toggle ──────────────────────────────────────────── */
+/* sound toggle */
 .sound-toggle{position:fixed;bottom:1.5rem;right:1.5rem;z-index:9999;
   width:36px;height:36px;border-radius:50%;background:var(--bg-elevated);
   border:1px solid var(--border-dim);display:flex;align-items:center;
   justify-content:center;color:var(--text-muted);font-size:1.3rem;
-  cursor:pointer;transition:var(--transition)}
+  cursor:pointer !important;transition:var(--transition)}
 .sound-toggle:hover{color:var(--green);border-color:var(--green)}
 .sound-toggle.active{color:var(--green)}
 
-/* ── Utilities ─────────────────────────────────────────────── */
+/* utilities */
 .text-green{color:var(--green)}
 .text-cyan{color:var(--cyan)}
 .text-amber{color:var(--amber)}
@@ -464,7 +490,7 @@ button{cursor:pointer;font-family:inherit;border:none;outline:none;background:no
 .mono{font-family:var(--font-mono)}
 .hidden{display:none!important}
 
-/* ── Glitch Effect ─────────────────────────────────────────── */
+/* glitch */
 .glitch{position:relative}
 .glitch::before,.glitch::after{content:attr(data-text);position:absolute;
   top:0;left:0;width:100%;height:100%;overflow:hidden}
@@ -475,7 +501,7 @@ button{cursor:pointer;font-family:inherit;border:none;outline:none;background:no
 @keyframes glitch-2{0%,100%{clip-path:inset(96% 0 0 0)}20%{clip-path:inset(50% 0 30% 0);transform:translate(2px)}
   40%{clip-path:inset(20% 0 60% 0);transform:translate(-2px)}60%{clip-path:inset(70% 0 10% 0)}80%{clip-path:inset(5% 0 80% 0);transform:translate(1px)}}
 
-/* ── Responsive ────────────────────────────────────────────── */
+/* responsive */
 @media(max-width:900px){
   .sidebar{display:none}
   .main{margin-left:0!important}
